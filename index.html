@@ -1,370 +1,605 @@
-
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengumuman Kelulusan – SMP Negeri 3 Rancaekek 2025/2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap');
+  :root {
+    --navy: #0d1b3e;
+    --gold: #c8a84b;
+    --gold-light: #f0d98a;
+    --cream: #fdf8ef;
+    --white: #ffffff;
+    --green: #2d7a4f;
+    --green-light: #e8f5ee;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --shadow: 0 8px 32px rgba(13,27,62,0.12);
+    --radius: 16px;
+  }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  .wrap {
+  body {
     font-family: 'DM Sans', sans-serif;
-    background: linear-gradient(160deg, #0a2a4a 0%, #0d3d6b 40%, #0f4f82 100%);
-    min-height: 600px;
+    background: var(--cream);
+    min-height: 100vh;
+    color: var(--navy);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a2e6b 60%, #0d1b3e 100%);
+    color: var(--white);
     padding: 0;
     position: relative;
     overflow: hidden;
-    color: #fff;
   }
 
-  .bg-deco {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8a84b' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 1;
   }
 
-  .hero {
-    position: relative; z-index: 1;
+  .header-inner {
+    position: relative;
+    z-index: 1;
+    padding: 40px 24px 32px;
     text-align: center;
-    padding: 36px 24px 24px;
+    max-width: 760px;
+    margin: 0 auto;
   }
 
-  .logo-bar {
-    display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px;
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,168,75,0.18);
+    border: 1px solid rgba(200,168,75,0.4);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 20px;
   }
 
-  .logo-circle {
-    width: 56px; height: 56px; border-radius: 50%;
-    background: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; font-weight: 700; color: #0d3d6b;
-    flex-shrink: 0;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-  }
+  .header-badge::before { content: '★'; font-size: 10px; }
 
-  .school-name {
-    text-align: left;
-  }
-
-  .school-name h2 {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px; font-weight: 600;
-    color: #ffdb70;
-    letter-spacing: 0.04em;
-    line-height: 1.2;
-  }
-
-  .school-name p {
-    font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 2px;
-  }
-
-  .hero-title {
+  .school-logo {
+    width: 72px;
+    height: 72px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-family: 'Playfair Display', serif;
-    font-size: 32px; font-weight: 900;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--navy);
+    box-shadow: 0 0 0 4px rgba(200,168,75,0.3), 0 0 0 8px rgba(200,168,75,0.1);
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 900;
     line-height: 1.15;
-    color: #fff;
-    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    margin-bottom: 6px;
   }
 
-  .hero-title span { color: #ffdb70; }
-
-  .hero-sub {
-    font-size: 14px; color: rgba(255,255,255,0.7);
-    margin-top: 8px; margin-bottom: 28px;
-    letter-spacing: 0.02em;
-  }
-
-  .stat-strip {
-    display: flex; gap: 12px; justify-content: center;
-    margin-bottom: 28px;
-  }
-
-  .stat-card {
-    background: rgba(255,255,255,0.12);
-    border: 0.5px solid rgba(255,255,255,0.2);
-    border-radius: 12px;
-    padding: 12px 18px;
-    text-align: center;
-    min-width: 90px;
-  }
-
-  .stat-card .num {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px; font-weight: 700; color: #ffdb70;
-    line-height: 1;
-  }
-
-  .stat-card .lbl {
-    font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 4px;
-  }
-
-  .search-section {
-    position: relative; z-index: 1;
-    background: rgba(255,255,255,0.07);
-    border-top: 0.5px solid rgba(255,255,255,0.12);
-    padding: 24px 20px;
-  }
-
-  .search-label {
-    text-align: center; font-size: 13px; color: rgba(255,255,255,0.7);
-    margin-bottom: 12px; letter-spacing: 0.03em;
-  }
-
-  .search-row {
-    display: flex; gap: 8px; max-width: 440px; margin: 0 auto;
-  }
-
-  .search-row input {
-    flex: 1;
-    background: rgba(255,255,255,0.95);
-    border: none;
-    border-radius: 10px;
-    padding: 11px 14px;
-    font-size: 15px;
-    font-family: 'DM Sans', sans-serif;
-    color: #0a2a4a;
-    outline: none;
-    letter-spacing: 0.05em;
-  }
-
-  .search-row input::placeholder { color: #aaa; }
-
-  .search-row input:focus { box-shadow: 0 0 0 3px rgba(255,219,112,0.5); }
-
-  .search-row button {
-    background: #ffdb70; color: #0a2a4a;
-    border: none; border-radius: 10px;
-    padding: 11px 18px;
-    font-size: 14px; font-weight: 600;
-    font-family: 'DM Sans', sans-serif;
-    cursor: pointer;
-    display: flex; align-items: center; gap: 6px;
-    transition: background 0.15s;
-    white-space: nowrap;
-  }
-
-  .search-row button:hover { background: #fce97a; }
-  .search-row button:active { transform: scale(0.97); }
-
-  .result-area {
-    max-width: 440px; margin: 14px auto 0;
-    min-height: 48px;
-  }
-
-  .result-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 16px 18px;
-    animation: fadeIn 0.25s ease;
-  }
-
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-  .result-card .rc-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 17px; font-weight: 700; color: #0a2a4a;
+  header .subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 400;
     margin-bottom: 4px;
   }
 
-  .result-card .rc-nisn {
-    font-size: 12px; color: #666; margin-bottom: 10px;
+  header .tahun {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 15px;
   }
 
-  .result-card .rc-row {
-    display: flex; align-items: center; justify-content: space-between;
+  .divider-gold {
+    width: 56px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto;
+    border-radius: 2px;
   }
 
-  .badge-lulus {
-    background: #e8f8ee; color: #1a7a3d;
-    font-size: 13px; font-weight: 600;
-    padding: 5px 14px; border-radius: 20px;
-    display: flex; align-items: center; gap: 5px;
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: rgba(255,255,255,0.07);
+    border-top: 1px solid rgba(200,168,75,0.2);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
   }
 
-  .badge-tidak {
-    background: #fdeaea; color: #b91c1c;
-    font-size: 13px; font-weight: 600;
-    padding: 5px 14px; border-radius: 20px;
-  }
-
-  .rc-kelas {
-    font-size: 12px; color: #666;
-  }
-
-  .msg-error {
-    background: rgba(255,255,255,0.12);
-    border: 0.5px solid rgba(255,255,255,0.2);
-    border-radius: 10px;
-    padding: 12px 16px;
+  .stat-item {
     text-align: center;
-    font-size: 14px; color: rgba(255,255,255,0.8);
-    animation: fadeIn 0.2s ease;
   }
 
-  .msg-info {
-    text-align: center; font-size: 12px; color: rgba(255,255,255,0.5);
-    margin-top: 8px;
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
   }
 
-  .list-section {
-    position: relative; z-index: 1;
-    padding: 20px 20px 28px;
-  }
-
-  .list-title {
-    text-align: center; font-size: 12px; color: rgba(255,255,255,0.5);
-    letter-spacing: 0.06em; margin-bottom: 12px;
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
     text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
-  .student-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    max-width: 440px; margin: 0 auto;
+  /* ── SEARCH SECTION ── */
+  .search-section {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 40px 20px 24px;
   }
 
-  .s-pill {
-    background: rgba(255,255,255,0.08);
-    border: 0.5px solid rgba(255,255,255,0.14);
-    border-radius: 8px;
-    padding: 8px 11px;
-    font-size: 12px;
+  .search-heading {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .search-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .search-heading p {
+    font-size: 14px;
+    color: #6b7280;
+  }
+
+  .search-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    border: 1px solid rgba(200,168,75,0.2);
+  }
+
+  .input-group {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .nisn-input {
+    flex: 1;
+    padding: 14px 18px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fafafa;
+  }
+
+  .nisn-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200,168,75,0.15);
+    background: var(--white);
+  }
+
+  .nisn-input::placeholder { color: #b0b7c3; font-weight: 400; }
+
+  .btn-cari {
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--navy), #1a2e6b);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+    white-space: nowrap;
   }
 
-  .s-pill:hover { background: rgba(255,255,255,0.15); }
+  .btn-cari:hover {
+    background: linear-gradient(135deg, #1a2e6b, #243b8a);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(13,27,62,0.25);
+  }
 
-  .s-pill .sp-name { color: #fff; font-weight: 500; font-size: 12px; }
-  .s-pill .sp-nisn { color: rgba(255,255,255,0.5); font-size: 11px; }
-  .s-pill .sp-l { color: #5ee68a; font-size: 10px; float: right; margin-top: 2px; }
+  .btn-cari:active { transform: translateY(0); }
 
-  .footer-note {
-    position: relative; z-index: 1;
-    text-align: center; font-size: 11px;
-    color: rgba(255,255,255,0.35);
+  .hint {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  /* ── RESULT CARD ── */
+  #result {
+    max-width: 560px;
+    margin: 0 auto;
     padding: 0 20px 20px;
+    animation: fadeSlideUp 0.35s ease;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid transparent;
+  }
+
+  .result-card.lulus {
+    background: var(--white);
+    border-color: rgba(45,122,79,0.25);
+  }
+
+  .result-card.tidak-lulus {
+    background: var(--white);
+    border-color: rgba(192,57,43,0.2);
+  }
+
+  .card-header {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .status-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .lulus .card-header { background: var(--green-light); }
+  .lulus .status-icon { background: var(--green); }
+  .tidak-lulus .card-header { background: var(--red-light); }
+  .tidak-lulus .status-icon { background: var(--red); }
+
+  .card-title {
+    flex: 1;
+  }
+
+  .status-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .lulus .status-label { color: var(--green); }
+  .tidak-lulus .status-label { color: var(--red); }
+
+  .siswa-nama {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .card-body {
+    padding: 20px 24px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .info-item {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .info-item-label {
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .info-item-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .nilai-highlight {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--navy) 0%, #1a2e6b 100%);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nilai-highlight .label {
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .nilai-highlight .nilai {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .nilai-bar-wrap {
+    margin-top: 4px;
+  }
+
+  .nilai-bar-bg {
+    height: 6px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .nilai-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    border-radius: 3px;
+    transition: width 0.8s ease;
+  }
+
+  .congratulation {
+    background: var(--green-light);
+    border: 1px solid rgba(45,122,79,0.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .congratulation strong { font-weight: 700; }
+
+  /* NOT FOUND */
+  .not-found {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid #f3e8e8;
+  }
+
+  .not-found-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+  }
+
+  .not-found h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .not-found p {
+    font-size: 14px;
+    color: #9ca3af;
+    line-height: 1.6;
+  }
+
+  .not-found .nisn-queried {
+    display: inline-block;
+    margin-top: 10px;
+    background: #f3f4f6;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-family: monospace;
+    font-size: 14px;
+    color: var(--navy);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 20px;
+    color: #b0b7c3;
+    font-size: 12px;
+    border-top: 1px solid #eee;
+    margin-top: 20px;
+  }
+
+  footer strong { color: var(--navy); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .input-group { flex-direction: column; }
+    .btn-cari { width: 100%; }
+    .info-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 20px; }
   }
 </style>
+</head>
+<body>
 
-<div class="wrap">
-
-  <svg class="bg-deco" viewBox="0 0 680 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="600" cy="80" r="180" fill="rgba(255,219,112,0.06)"/>
-    <circle cx="60" cy="500" r="140" fill="rgba(255,255,255,0.04)"/>
-    <circle cx="340" cy="300" r="260" fill="rgba(255,255,255,0.02)"/>
-    <path d="M0 420 Q170 350 340 400 Q510 450 680 380 L680 600 L0 600 Z" fill="rgba(0,0,0,0.15)"/>
-  </svg>
-
-  <div class="hero">
-    <div class="logo-bar">
-      <div class="logo-circle">S3</div>
-      <div class="school-name">
-        <h2>SMPN 3 Rancaekek</h2>
-        <p>Kabupaten Bandung, Jawa Barat</p>
-      </div>
+<header>
+  <div class="header-inner">
+    <div class="header-badge">Tahun Ajaran 2025/2026</div>
+    <div class="school-logo">N3</div>
+    <h1>Pengumuman Kelulusan</h1>
+    <p class="subtitle">SMP Negeri 3 Rancaekek</p>
+    <p class="tahun">Kabupaten Bandung</p>
+    <div class="divider-gold"></div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.55);">
+      Dengan penuh rasa syukur, kami mengumumkan hasil kelulusan<br>peserta didik kelas IX tahun ajaran 2025/2026.
+    </p>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num" id="total-siswa">486</span>
+      <span class="stat-label">Total Siswa</span>
     </div>
-
-    <div class="hero-title">
-      Pengumuman <span>Kelulusan</span><br>Tahun Ajaran 2025/2026
+    <div class="stat-item">
+      <span class="stat-num" id="total-lulus">486</span>
+      <span class="stat-label">Dinyatakan Lulus</span>
     </div>
-    <div class="hero-sub">Selamat kepada seluruh peserta didik yang telah menyelesaikan pendidikan</div>
-
-    <div class="stat-strip">
-      <div class="stat-card">
-        <div class="num" id="stat-total">248</div>
-        <div class="lbl">Total Siswa</div>
-      </div>
-      <div class="stat-card">
-        <div class="num" id="stat-lulus">248</div>
-        <div class="lbl">Dinyatakan Lulus</div>
-      </div>
-      <div class="stat-card">
-        <div class="num">100%</div>
-        <div class="lbl">Kelulusan</div>
-      </div>
+    <div class="stat-item">
+      <span class="stat-num" id="total-kelas">13</span>
+      <span class="stat-label">Rombel</span>
     </div>
   </div>
+</header>
 
-  <div class="search-section">
-    <div class="search-label"><i class="ti ti-search" aria-hidden="true"></i> &nbsp;Cari status kelulusan berdasarkan NISN</div>
-    <div class="search-row">
-      <input type="text" id="nisn-input" placeholder="Masukkan NISN (contoh: 0076543210)" maxlength="10" inputmode="numeric"/>
-      <button onclick="cariSiswa()"><i class="ti ti-search" aria-hidden="true"></i> Cari</button>
+<section class="search-section">
+  <div class="search-heading">
+    <h2>Cek Status Kelulusan</h2>
+    <p>Masukkan Nomor Induk Siswa Nasional (NISN) untuk melihat hasil kelulusan Anda.</p>
+  </div>
+  <div class="search-box">
+    <div class="input-group">
+      <input
+        type="text"
+        id="nisn-input"
+        class="nisn-input"
+        placeholder="Contoh: 0114004113"
+        maxlength="12"
+        inputmode="numeric"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+      />
+      <button class="btn-cari" onclick="cariSiswa()">🔍 Cari</button>
     </div>
-    <div class="result-area" id="result-area"></div>
-    <div class="msg-info">Tekan Enter atau klik tombol Cari untuk melihat hasil</div>
+    <p class="hint">Tekan Enter atau klik Cari untuk menampilkan hasil</p>
   </div>
+</section>
 
-  <div class="list-section">
-    <div class="list-title">Daftar siswa (klik untuk cek cepat)</div>
-    <div class="student-grid" id="student-grid"></div>
-  </div>
+<div id="result"></div>
 
-  <div class="footer-note">
-    Pengumuman resmi dikeluarkan oleh Kepala Sekolah SMPN 3 Rancaekek &bull; Mei 2026
-  </div>
-</div>
+<footer>
+  <strong>SMP Negeri 3 Rancaekek</strong> &mdash; Pengumuman Kelulusan Tahun Ajaran 2025/2026<br>
+  <span style="margin-top:4px;display:block;">Data bersifat resmi dan hanya untuk keperluan informasi kelulusan.</span>
+</footer>
 
 <script>
-const siswa = [
-  {nisn:"0076543210",nama:"Anisa Putri Rahayu",kelas:"IX-A",lulus:true},
-  {nisn:"0076543211",nama:"Bagas Dwi Saputra",kelas:"IX-A",lulus:true},
-  {nisn:"0076543212",nama:"Cahya Nurul Fadilah",kelas:"IX-A",lulus:true},
-  {nisn:"0076543213",nama:"Dimas Arif Wibowo",kelas:"IX-B",lulus:true},
-  {nisn:"0076543214",nama:"Elisa Maharani",kelas:"IX-B",lulus:true},
-  {nisn:"0076543215",nama:"Fajar Ramadhan",kelas:"IX-B",lulus:true},
-  {nisn:"0076543216",nama:"Gita Permatasari",kelas:"IX-C",lulus:true},
-  {nisn:"0076543217",nama:"Hendra Kurniawan",kelas:"IX-C",lulus:true},
-  {nisn:"0076543218",nama:"Indah Lestari",kelas:"IX-C",lulus:true},
-  {nisn:"0076543219",nama:"Joko Santoso",kelas:"IX-D",lulus:true},
-  {nisn:"0076543220",nama:"Kartika Dewi",kelas:"IX-D",lulus:true},
-  {nisn:"0076543221",nama:"Lutfi Hakim",kelas:"IX-D",lulus:true},
-  {nisn:"0076543222",nama:"Maya Anggraini",kelas:"IX-E",lulus:true},
-  {nisn:"0076543223",nama:"Nanda Pratama",kelas:"IX-E",lulus:true},
-  {nisn:"0076543224",nama:"Olivia Safitri",kelas:"IX-E",lulus:true},
-  {nisn:"0076543225",nama:"Panji Setiawan",kelas:"IX-F",lulus:true},
-  {nisn:"0076543226",nama:"Qonita Azzahra",kelas:"IX-F",lulus:true},
-  {nisn:"0076543227",nama:"Rendi Firmansyah",kelas:"IX-F",lulus:true},
-  {nisn:"0076543228",nama:"Siti Nurhaliza",kelas:"IX-G",lulus:true},
-  {nisn:"0076543229",nama:"Taufik Hidayat",kelas:"IX-G",lulus:true},
-];
+const DATA = [{"NISN":"0114004113","NAMA":"ABDUL HAFIIZH KHAIRIY","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"86.65"},{"NISN":"0106333680","NAMA":"ADAM HARDIANSYAH","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"80.96"},{"NISN":"0111608106","NAMA":"AHMAD RIFANA","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"84.09"},{"NISN":"0102389977","NAMA":"ALFATHAN","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"84.36"},{"NISN":"0113346397","NAMA":"AQILAH DANAH FAKHIRA","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"93.68"},{"NISN":"0104784272","NAMA":"AULIA RAHMAN","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"89.19"},{"NISN":"0111345412","NAMA":"AURELIA KIRANA PUTRI AZZAHRA","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"87.98"},{"NISN":"0103399969","NAMA":"DARA AL MEYRA","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"87.79"},{"NISN":"0106984726","NAMA":"DELANI DESTRIYANI","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"87.05"},{"NISN":"0107438898","NAMA":"DZIKRA RINI FATIMAH","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"87.77"},{"NISN":"0107724428","NAMA":"FAKHRI KHAIRI","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"85.25"},{"NISN":"0118638891","NAMA":"FARLAN TEGUH RIADI","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"86.71"},{"NISN":"0102677612","NAMA":"GHAISANI AFIPAH ZAHRA","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"87.45"},{"NISN":"0111937364","NAMA":"IHSYAN PUTRA TRIANSYAH","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"77.98"},{"NISN":"0105459727","NAMA":"JUNIAR AZ ZAHIDAH","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"88.64"},{"NISN":"0094100559","NAMA":"KEYRA DWI ARBINA","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"90.34"},{"NISN":"0119097902","NAMA":"KHEYSATRIA ANDRA FAUZAN","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"86.66"},{"NISN":"0111783019","NAMA":"MAFAJAH HOLISOH","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"88.28"},{"NISN":"0102922414","NAMA":"MOCHAMAD FAIZAL RAMADHAN","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"88.02"},{"NISN":"0118864046","NAMA":"MUHAMAD OMI NUGRAHA","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"84.89"},{"NISN":"0101125694","NAMA":"MUHAMMAD AZMI RABBANI","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"86.36"},{"NISN":"0102182493","NAMA":"M. GIBRAN SOPIAN AZMI","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"86.71"},{"NISN":"0101912655","NAMA":"M. NOVAN ARDIANSYAH","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"86.06"},{"NISN":"0112457528","NAMA":"NADIRA TIANA PUTRI","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"91.36"},{"NISN":"0119735986","NAMA":"NHADIEN AULIA FUTRI","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"88.58"},{"NISN":"0115971339","NAMA":"QUEENSYA A. HIBATULLAH","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"88.57"},{"NISN":"3118290345","NAMA":"RAMADHANI HASNA HANIFAH","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"88.79"},{"NISN":"0117780975","NAMA":"RANDI PUTRA SANDIA","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"88.1"},{"NISN":"0101452030","NAMA":"RESTI OKTAVIA","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"85.84"},{"NISN":"0117143886","NAMA":"REVALDA KHAIRRANY","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"85.3"},{"NISN":"0104744151","NAMA":"RHIO OKTORYAN NANGON","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"84.53"},{"NISN":"0109531164","NAMA":"SALWATUL'AISY","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"90.65"},{"NISN":"0106342267","NAMA":"SEPTIAN ALLAMSAH","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"82.52"},{"NISN":"0101656820","NAMA":"SILVIA AURELLI","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"86.35"},{"NISN":"0117748951","NAMA":"WHIKY PRASATYA","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"85.7"},{"NISN":"0108068949","NAMA":"ZABRAN RIFI ISLAMI","KELAS":"9A","STATUS":"LULUS","NILAI RATA-RATA":"89.92"},{"NISN":"0112878312","NAMA":"ADAM RAHMAT","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"85.36"},{"NISN":"0101926426","NAMA":"ALFI NURULIYAH JULHIJAH","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"89.55"},{"NISN":"0111725022","NAMA":"ALI ABDURRAHMAN","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"84.63"},{"NISN":"0103727135","NAMA":"ANDIKA DWI RIDZKY","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"82.97"},{"NISN":"0114047879","NAMA":"ANIS SAKINATUL MUNA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"87.45"},{"NISN":"0105967929","NAMA":"ARIF RAHMAN HAKIM","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"84.13"},{"NISN":"0117401419","NAMA":"AYU DIANA SARI","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"88.48"},{"NISN":"0103505736","NAMA":"AZALIA BELVA PUTRI GANJAR","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"92.72"},{"NISN":"0101712587","NAMA":"DEA LESTARI MAHARANI","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"87.54"},{"NISN":"0108484218","NAMA":"EISYA AQILAH LUNETTA MARWAH","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"90.08"},{"NISN":"0116735443","NAMA":"FAUZI MAULANA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"89.93"},{"NISN":"0116354716","NAMA":"GHANIYAH ABIRA JANITRA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"91.93"},{"NISN":"0114029231","NAMA":"HUDAN MAY WILDANI","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"83.6"},{"NISN":"0113268715","NAMA":"INZAGHY ABIYYU IRAWAN","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"84.55"},{"NISN":"0103848010","NAMA":"IZMA ANINDYA NAZWA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"89.27"},{"NISN":"0113721657","NAMA":"KAELLA RENIA RAMADHAN","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"84.86"},{"NISN":"0115924441","NAMA":"KRISNA MAULANA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"85.25"},{"NISN":"0118222843","NAMA":"LAURA APRILLIA HIDAYATULLOH","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"87.79"},{"NISN":"0101807258","NAMA":"M. RAMADHAN PERMANA PUTRA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"88.18"},{"NISN":"0108227943","NAMA":"MOCHAMAD LUT'FI NUR KARIM","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"83.63"},{"NISN":"0108277672","NAMA":"MUHAMAD NURFADILAH","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"76.28"},{"NISN":"0111557570","NAMA":"MUHAMAD RACHMAN MAHANA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"86.02"},{"NISN":"0118933819","NAMA":"M. MAYZAL FARRAS RAHMAN","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"87.56"},{"NISN":"0104283197","NAMA":"M. SYAFFRUDIN ASMARA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"87.47"},{"NISN":"0118088829","NAMA":"NAJILAH","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"85.94"},{"NISN":"0117760960","NAMA":"NAURA ZAHRA ALIFIDHYA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"87.79"},{"NISN":"0074668612","NAMA":"NILZA PUTRI OKTAVIANI","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"88.16"},{"NISN":"0104665501","NAMA":"RABYA NAZWA AZZAHRA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"85.43"},{"NISN":"0106125484","NAMA":"RAFFA LUTFIANA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"85.36"},{"NISN":"0115112574","NAMA":"RARAS SETIAWATI","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"87.17"},{"NISN":"0111639645","NAMA":"REVALINA APRILIA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"88.26"},{"NISN":"0101511302","NAMA":"RIFKI SAPUTRA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"84.19"},{"NISN":"0106851095","NAMA":"RISKY FIRMANSAH","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"83.47"},{"NISN":"0116593699","NAMA":"SANDIKA FEBRIAN JUNIANTO","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"86.14"},{"NISN":"0103805317","NAMA":"SIDIK FAHRUROZI","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"85.33"},{"NISN":"0105659969","NAMA":"SINDI NURI APRIYANTI","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"86.61"},{"NISN":"0119563892","NAMA":"VALLERY ANGELICA","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"82.58"},{"NISN":"0109095885","NAMA":"WIDIYA NOVIYANTI","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"87.49"},{"NISN":"0102064917","NAMA":"ZAHRA ADELIA PUTRI","KELAS":"9B","STATUS":"LULUS","NILAI RATA-RATA":"87.06"},{"NISN":"0115373294","NAMA":"AFIF WASHIL SYA'BAN","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"83.52"},{"NISN":"0106329157","NAMA":"ALIN KARINNA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"84.62"},{"NISN":"0118180552","NAMA":"ANISA RARA APRILYANTI","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"86.57"},{"NISN":"0111686832","NAMA":"ARDIS PRADITYA PUTRA PRATAMA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"84.29"},{"NISN":"0111791757","NAMA":"AUFA KHAPIZ AL-HAJIQ","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"84.69"},{"NISN":"0112388386","NAMA":"AYU SRI WAHYUNI","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"89.22"},{"NISN":"0102870252","NAMA":"CARISSYA AZKYA CINTYA DEWI","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"87.67"},{"NISN":"0107401615","NAMA":"DEMISYA NOORRAYA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"92.65"},{"NISN":"0118914441","NAMA":"DEVA MAULANA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"83.89"},{"NISN":"0117179091","NAMA":"FALENT FEBIAN","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"87.02"},{"NISN":"0103481126","NAMA":"FERDIAN ANDITA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"85.02"},{"NISN":"0105042612","NAMA":"HANA ZULIANTI","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"88.4"},{"NISN":"0104971395","NAMA":"IRHAM PUTRA HAMDANI","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"88.63"},{"NISN":"0116383931","NAMA":"K. JIA ALISIA RAMADANI","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"85.19"},{"NISN":"0118261641","NAMA":"LILIANA DONITA AYSKA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"88.03"},{"NISN":"0118678848","NAMA":"MEIZIRA ANIQOH FAWWAZ","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"87.4"},{"NISN":"0102699232","NAMA":"M. NOVIANDRA PRATAMA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"90.23"},{"NISN":"0108633245","NAMA":"MUHAMAD RAHMANSYAH","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"85.62"},{"NISN":"0101927835","NAMA":"M. RADITHRA FADHLAN H. NOOR","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"87.12"},{"NISN":"0115082617","NAMA":"MUHAMMAD RIEVAN RAMADHAN","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"85.22"},{"NISN":"0116957057","NAMA":"MUTHIA KHOIRUNNISA W.","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"88.25"},{"NISN":"3112294465","NAMA":"NAJWA NURUL EPENDI","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"87.75"},{"NISN":"0119181529","NAMA":"NAYSILA NURFAUJIAH","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"87.61"},{"NISN":"0103169270","NAMA":"NINDIA GLADISYA UTAMI","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"90.71"},{"NISN":"3116771938","NAMA":"RAINA PUTRI NURINNAYAH","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"89.19"},{"NISN":"0108558837","NAMA":"RASYIFA FAUZIAH","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"90.11"},{"NISN":"0104694759","NAMA":"REVIN NAVENDRA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"84.96"},{"NISN":"0113745955","NAMA":"RIKI PUTRA KURNIA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"85.96"},{"NISN":"0104138868","NAMA":"RIZKI OKTA PERDANA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"84.96"},{"NISN":"0105423502","NAMA":"SANIYA NAZIFA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"85.51"},{"NISN":"0116166106","NAMA":"SITI GUSTI ANISA","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"85.85"},{"NISN":"0105418210","NAMA":"TAUFANI PUTRI RAHAYU","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"86.01"},{"NISN":"0105738202","NAMA":"VIDYA NOVA ASSYFA SRI RAHAYU","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"89.48"},{"NISN":"3117622963","NAMA":"WINDA WULANDARI","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"86.84"},{"NISN":"0113872320","NAMA":"ZAKI MUTHASIM FADHIL","KELAS":"9C","STATUS":"LULUS","NILAI RATA-RATA":"85.77"},{"NISN":"0104105834","NAMA":"AGUNG AHMAD","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"88.27"},{"NISN":"0107295208","NAMA":"AIRA SHINTA AZZAHRA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"85.39"},{"NISN":"0113190010","NAMA":"ALI SUNAN ABDILAH","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"85.59"},{"NISN":"0115079990","NAMA":"ALINSI WANDALI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"85.81"},{"NISN":"0101775895","NAMA":"AZIZ AFANDI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"84.06"},{"NISN":"0103078744","NAMA":"AZKA ADITYA FIRMANSAH","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"85.94"},{"NISN":"0116671896","NAMA":"BALKIS RAHMATUNISYA QINTARA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"88.33"},{"NISN":"0105332608","NAMA":"DESTI RUSTIANI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"85.41"},{"NISN":"0102651407","NAMA":"DEVIN NUGRAHA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"87.3"},{"NISN":"3116104924","NAMA":"FAZNI NURUL AZIZAH","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"89.41"},{"NISN":"0117898022","NAMA":"GIAN ZAHRAN FERDINAND","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"89.13"},{"NISN":"0114185055","NAMA":"KALYLA APRILIA PUTRI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"86.56"},{"NISN":"0112666697","NAMA":"KAYLA MAHARANI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"89.54"},{"NISN":"0119949496","NAMA":"MELATI DEALOVA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"86.98"},{"NISN":"0112636443","NAMA":"MELIA ZAHRA CONITA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"87.16"},{"NISN":"0116142672","NAMA":"MOCHAMAD TARZHIAN RADITYA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"86.03"},{"NISN":"0115719535","NAMA":"MUHAMMAD RAFFA NURZAMAN","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"87"},{"NISN":"0107769487","NAMA":"M. RIZKY ADITYA NUGROHO","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"78.82"},{"NISN":"3101070647","NAMA":"M. UMAR KHALID CANTONA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"88.28"},{"NISN":"0116021443","NAMA":"NAAURA HASNAA DINATA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"84.78"},{"NISN":"0106533799","NAMA":"NAUFAL MARI FAUZI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"87.86"},{"NISN":"0113053096","NAMA":"NAZFA YULIA SYABANI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"87.78"},{"NISN":"0111931172","NAMA":"NINDIYA SALSABILA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"89.6"},{"NISN":"0115034166","NAMA":"RAFKI HARDIANSYAH","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"83.92"},{"NISN":"0111074897","NAMA":"RAISA PIDIA PUTRI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"78.13"},{"NISN":"0107106059","NAMA":"RAVINSKY LAIQA AURELIA AZ","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"89.44"},{"NISN":"0105350914","NAMA":"RICKY ADITYA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"85.54"},{"NISN":"0091857199","NAMA":"RIO FELIX JULIANSYAH","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"82.99"},{"NISN":"0115661103","NAMA":"RYOJI SHAKILLE GIBRAN OKTIAN","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"90.93"},{"NISN":"3073176341","NAMA":"SATRIA NIRWAN PUTRA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"87.73"},{"NISN":"0112220041","NAMA":"SINDI SEPTIA LESTARI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"88.34"},{"NISN":"0106388307","NAMA":"SONDANG ANGGRAENI OKTAVIA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"87.43"},{"NISN":"0115480016","NAMA":"VIONA JANNISA EFFENDI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"88.28"},{"NISN":"0106785177","NAMA":"ZAHRA NABILA PUTRI","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"85.66"},{"NISN":"0104585960","NAMA":"ZAKY HERWINA PUTRA","KELAS":"9D","STATUS":"LULUS","NILAI RATA-RATA":"85.42"},{"NISN":"0117633446","NAMA":"AGUNG WYAKTA FRANAZA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"86.99"},{"NISN":"0108498420","NAMA":"ALIFIO BAGJA HIDAYAT","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"89.59"},{"NISN":"3103549740","NAMA":"ARSILA AMBIA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"90.81"},{"NISN":"0103532008","NAMA":"AZMI NUR KHALIFAH","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"88.89"},{"NISN":"0111698865","NAMA":"BENITA ALZENA DERALSYAH","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"87.21"},{"NISN":"3104462433","NAMA":"DEVIRA ATHA GANDARI","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"89.31"},{"NISN":"0115421326","NAMA":"DIAS ARDIANSYAH","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"78.19"},{"NISN":"0114646113","NAMA":"FAZRY SANTOSA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"84.84"},{"NISN":"0118452422","NAMA":"GIOVANI RIZKY","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"86.1"},{"NISN":"0106998566","NAMA":"INDAH SHAFALAS","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"85.36"},{"NISN":"3111462517","NAMA":"JEVAIDRA RASYID PRATAMA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"85.01"},{"NISN":"0103214349","NAMA":"KAYLA REGINA PUTRI","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"86.02"},{"NISN":"0107598426","NAMA":"KEENAN HALLABY","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"85.82"},{"NISN":"0115559487","NAMA":"M.NAZWAR FLAMES SYAHPUTRA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"85.64"},{"NISN":"0117138209","NAMA":"MELIDA RAHMA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"87.38"},{"NISN":"3110813148","NAMA":"MOCH ALFIANSYAH","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"85.96"},{"NISN":"0117568559","NAMA":"MOHAMAD NEYNDRA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"84.4"},{"NISN":"0101399608","NAMA":"MUHAMAD WISAM FAHRY SHIDDIK","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"87.06"},{"NISN":"3109122053","NAMA":"MUHAMMAD NURFAIQ RAMDHANI","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"86.58"},{"NISN":"0117942008","NAMA":"NABILA KIRANI APRILIANI PUTRI","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"90.03"},{"NISN":"0113309236","NAMA":"NAUFAL RADITYA AHMAD","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"86.09"},{"NISN":"0111049371","NAMA":"NAZWA ALVA NURWAHIDAH","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"90"},{"NISN":"0109894490","NAMA":"NISRINA RAHMI MULYANA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"86.38"},{"NISN":"0105570687","NAMA":"RAIHAN HILMY ARRAFI","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"83.05"},{"NISN":"0108248165","NAMA":"RAIZA NASIIRAA FALAU","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"86.39"},{"NISN":"0115337801","NAMA":"REGA LIZKY MAULANA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"83.68"},{"NISN":"0105231866","NAMA":"RINI MULYANI","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"87.7"},{"NISN":"0108952889","NAMA":"RISKA NUR AZIZAH","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"87.74"},{"NISN":"0116512849","NAMA":"SANY HANDAYANI","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"86.24"},{"NISN":"0122403213","NAMA":"SEERA NURHAFZAH","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"88.05"},{"NISN":"0113674007","NAMA":"SUKMA AJI RAHAYU PUTRA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"86.25"},{"NISN":"0108505747","NAMA":"SYAHIRA DWI FIRMANSYAH","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"86.41"},{"NISN":"0117336335","NAMA":"TATYANA ANAYA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"87.8"},{"NISN":"0114278218","NAMA":"ZAKY PUTRA FAHRIZAN","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"85.64"},{"NISN":"0104262318","NAMA":"ZASKIA SEPTI RAHAYU","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"88.66"},{"NISN":"0112467616","NAMA":"ZIBRAN SYAHPUTRA","KELAS":"9E","STATUS":"LULUS","NILAI RATA-RATA":"83.65"},{"NISN":"0109268196","NAMA":"AGUSTIAN MEGA RAMADAN","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"84.31"},{"NISN":"0108905845","NAMA":"ALLYA ANDINA PUTRI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"88.11"},{"NISN":"0117355518","NAMA":"ALVAN KAUTSAR TRIPUTRA","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"83.37"},{"NISN":"0108176303","NAMA":"ARUMI PUJIRIZKIA","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"87.93"},{"NISN":"0116187437","NAMA":"AZZAM MUBARAK","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"85.08"},{"NISN":"0116675541","NAMA":"BARRA PUTRA PAMUNGKAS","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"88.95"},{"NISN":"0118643670","NAMA":"BILQIS FARHINA","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"87.89"},{"NISN":"0114386909","NAMA":"CHRISTINA CECILIA BUTARBUTAR","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"88.02"},{"NISN":"0116379705","NAMA":"DHEA AZZAHRA APRILIANI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"86.3"},{"NISN":"0103922990","NAMA":"DIAZ ERLANGGA TRI PUTRA","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"83.31"},{"NISN":"0104166392","NAMA":"FITRIA NUR LATIFAH","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"86.61"},{"NISN":"0104907320","NAMA":"INDRIYANI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"86.31"},{"NISN":"0115302213","NAMA":"JUL IKRAM MUHAMAD","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"84.52"},{"NISN":"0106529448","NAMA":"KEISYA KHAIRUNISA PUTRI F.","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"90.47"},{"NISN":"0117772008","NAMA":"LEOBAMA HASIHOLAN TAMBUNAN","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"88.27"},{"NISN":"0106640610","NAMA":"MARINA SULISTIAWATI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"86.47"},{"NISN":"0117700176","NAMA":"MEYRA MARIAM RIYADI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"87.58"},{"NISN":"0118300306","NAMA":"MONIC NENDY ALFIANTY","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"87.73"},{"NISN":"0108050971","NAMA":"MUHAMAD ALFARIZI MUJAHIDIN","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"83.72"},{"NISN":"0111657947","NAMA":"MUHAMMAD AFDALINO","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"83.06"},{"NISN":"0111050161","NAMA":"MUHAMMAD SYUKUR AL-FAUZI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"85.51"},{"NISN":"0105672805","NAMA":"NADIFA CLAUDYA AYSARRIZKI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"87.51"},{"NISN":"0118255664","NAMA":"NADIRA AFEEFA ZHUFAIRAH","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"85.28"},{"NISN":"0116187944","NAMA":"NAZWA AWALI KEYSABILA","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"86.86"},{"NISN":"0101027757","NAMA":"NIZAM DWI PUTRA FAJARINA","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"86.14"},{"NISN":"0119960367","NAMA":"NOVA FARIZA","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"81.52"},{"NISN":"0111848829","NAMA":"PUTRI ANGGRAENI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"85.35"},{"NISN":"0105900767","NAMA":"RAFFA ADHI PRATAMA","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"86.15"},{"NISN":"0111644408","NAMA":"RAIHAN RIZKI FAUZAN","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"86.75"},{"NISN":"0101525581","NAMA":"REIZA HANDIKA PRATAMA","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"90.26"},{"NISN":"0116053778","NAMA":"RELINE NUR AULYA ATEP","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"87.97"},{"NISN":"0104452304","NAMA":"RISKI MUHAMAD ENJELI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"81.32"},{"NISN":"0103334921","NAMA":"RISMAYANTI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"85.18"},{"NISN":"0111272959","NAMA":"SELVI JULIANTI","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"88.43"},{"NISN":"0109445021","NAMA":"SYAHIRA RIZKI AGNIA MISLIMAH","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"87.62"},{"NISN":"0118934440","NAMA":"WIDIWIPATI USADA","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"89.59"},{"NISN":"0104008184","NAMA":"YOSIA LUMBANTOBING","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"82.31"},{"NISN":"0117606282","NAMA":"ZUL IZAN MUSTAQIM","KELAS":"9F","STATUS":"LULUS","NILAI RATA-RATA":"83.2"},{"NISN":"0112196541","NAMA":"ABROOR AL GIFARI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"85.15"},{"NISN":"0111252621","NAMA":"AHMAD NIZAM SOBARI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"87.33"},{"NISN":"0103632460","NAMA":"ALVIONA REGINA PUTRI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"86.19"},{"NISN":"0108151989","NAMA":"AMIN INDRA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"82.29"},{"NISN":"0113999425","NAMA":"ASIFA NURJANAH","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"84.43"},{"NISN":"0105275817","NAMA":"BRAMA K. SEPTYA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"90.23"},{"NISN":"3106563130","NAMA":"CHAESAR ABDI GANI SYAKIR","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"78.32"},{"NISN":"0103032615","NAMA":"DELIANA KUSPAHMA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"86.99"},{"NISN":"0104746178","NAMA":"DHEYLA OCTAVIANI PUTRI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"89.53"},{"NISN":"0107572841","NAMA":"DIKA MAULANA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"84.79"},{"NISN":"0109970064","NAMA":"DIMAS","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"80.85"},{"NISN":"0111110466","NAMA":"DZAKI HAMZAH HIDAYAT","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"86.61"},{"NISN":"0112844649","NAMA":"FRICILIA LITISYA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"88.79"},{"NISN":"0118109007","NAMA":"HARMONY ALDARA PUTRI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"87.22"},{"NISN":"0112980341","NAMA":"INGE MILADUNKA ROHMAH","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"92.56"},{"NISN":"0104694386","NAMA":"KAYSAR PUTRA GERALDIN","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"85.29"},{"NISN":"0119795169","NAMA":"KEVYNA NAEVA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"88.65"},{"NISN":"0108288888","NAMA":"M. ALFIYAN HAQ","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"84.56"},{"NISN":"0119254036","NAMA":"MISAEL GLORIA CHRISTELLA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"87.64"},{"NISN":"0114753081","NAMA":"MUHAMAD DANI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"80.48"},{"NISN":"0102551916","NAMA":"MUHAMMAD ZAFAR AL GAZA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"86.92"},{"NISN":"0119305996","NAMA":"NAFA NUR AULIA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"86.14"},{"NISN":"0112566558","NAMA":"NAZWA FAUJIAH","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"87.56"},{"NISN":"0116126245","NAMA":"NOVITA SARI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"86.48"},{"NISN":"0101238284","NAMA":"NURUL SITI PADILAH","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"86.71"},{"NISN":"0114800633","NAMA":"PUTRI ANGGRAENI MULYAMAN","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"84.87"},{"NISN":"0116370324","NAMA":"RAINHARD CALVIN J","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"86.52"},{"NISN":"0105676265","NAMA":"REGINA AULIA PUTRI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"84.95"},{"NISN":"0113059650","NAMA":"RENDI FEBRIANA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"83.19"},{"NISN":"0113188393","NAMA":"RITA AULIA ZAHRA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"87.08"},{"NISN":"0117211686","NAMA":"RIVALDY YUDHISTIRA NUGRAHA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"81.82"},{"NISN":"0105839998","NAMA":"RIZKY RIDWANSYAH","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"83.83"},{"NISN":"0106805517","NAMA":"SHANAZSYAH AULIANA SHOPI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"88.01"},{"NISN":"0117296259","NAMA":"SOFIA FEBRIANTI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"87.65"},{"NISN":"0112550695","NAMA":"SYAKIRA NATASYA","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"86.92"},{"NISN":"0102582101","NAMA":"TIRTA NAUVAL AKBAR","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"80.07"},{"NISN":"0113728088","NAMA":"WIKE YANWARRIDKI","KELAS":"9G","STATUS":"LULUS","NILAI RATA-RATA":"87.28"},{"NISN":"0119313986","NAMA":"ADELIANA PUTRI","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"82.46"},{"NISN":"0119727907","NAMA":"ADILLA RAMADHANI PUTRI S","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"89.48"},{"NISN":"3112356421","NAMA":"AHMADAFFAL RIZKI ISDIANTO","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"85.13"},{"NISN":"0112561209","NAMA":"ALISYA NUR FITHRIA SETIANA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"90.75"},{"NISN":"0111624688","NAMA":"ANGGRAENI NURDIANI","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"84.62"},{"NISN":"0113661080","NAMA":"BRAMANTYO WISHNU AJI","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"86.32"},{"NISN":"0118384733","NAMA":"CHELSEA YULIANI","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"88.21"},{"NISN":"0105938913","NAMA":"DIAH NURHAYATI","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"85.21"},{"NISN":"0115240555","NAMA":"DIKA PRATAMA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"91.42"},{"NISN":"0119234732","NAMA":"DITA AULIA SYABANIAH","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"85.87"},{"NISN":"0108163733","NAMA":"ESTER INDAH PRATIWI TAMBA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"86.97"},{"NISN":"0108867398","NAMA":"GALENDRA PUTRA KAYANA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"83.24"},{"NISN":"3102221375","NAMA":"HILAL ABIYU JAMAIL","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"89.23"},{"NISN":"0115989167","NAMA":"IVANA NUR MAIDA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"86.43"},{"NISN":"0108953992","NAMA":"KEANDRA FADHIL AZFAR","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"87.13"},{"NISN":"0112288746","NAMA":"KHAIFA REZKY AQILA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"85.79"},{"NISN":"0106356779","NAMA":"M. GHIPAR MIFTAHUDIN","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"85.61"},{"NISN":"0114042735","NAMA":"MELANI NURUL INDRIANTI","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"88.31"},{"NISN":"0114453293","NAMA":"M. GILANG SATRIA NURROHMAN","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"90.19"},{"NISN":"0109890394","NAMA":"M. TRISTAN RESTU PUTRA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"89.46"},{"NISN":"0113866660","NAMA":"MUHAMAD DEAN SYAHPUTRA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"82.95"},{"NISN":"0116522937","NAMA":"MUHAMMAD ARFA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"87.85"},{"NISN":"3107249330","NAMA":"M. ZAM-ZAM ZULKARNAIN","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"85.5"},{"NISN":"0111312119","NAMA":"NAFEEZA VISALLA ZEVA S","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"87.3"},{"NISN":"0106544352","NAMA":"NAZWA KHAIRUNNISA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"86.81"},{"NISN":"0101093509","NAMA":"NUR ECA AKUSTIN","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"86.53"},{"NISN":"0113576099","NAMA":"PADLI PEBRIANDA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"82.95"},{"NISN":"0108732984","NAMA":"RAFFI ABDUL FATAH","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"85.52"},{"NISN":"0116424418","NAMA":"RAKA PUTRA KURNIA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"86.31"},{"NISN":"0112340541","NAMA":"REIYNA APRILIANI PERMANA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"86.21"},{"NISN":"0105738315","NAMA":"RIZKAR FIDA SYAHIDAN","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"85.24"},{"NISN":"0101020806","NAMA":"ROMAULINA SEPTIANINDYA S.","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"87.04"},{"NISN":"0102308650","NAMA":"ROSMAWATI","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"88.18"},{"NISN":"0111398849","NAMA":"SALSABILA APRILIANTI","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"85.58"},{"NISN":"0104168149","NAMA":"SYAUQI ADWA ZAHABI","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"88"},{"NISN":"0117228610","NAMA":"WAHYU MUNAJAT","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"86.9"},{"NISN":"0106933258","NAMA":"WILTAN EKSA PRATAMA","KELAS":"9H","STATUS":"LULUS","NILAI RATA-RATA":"86.77"},{"NISN":"0115015528","NAMA":"AERIN SUCI ANGGRAENI","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"85.87"},{"NISN":"0112587704","NAMA":"AFIFAH TALITA ZAKIYAH","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"87.89"},{"NISN":"0109455182","NAMA":"AKBAR AR-RAHMAN","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"85.46"},{"NISN":"0101932935","NAMA":"ALIYA NABILA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"87.55"},{"NISN":"0103475531","NAMA":"AMIRA QUROTA A-YUN","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"87.91"},{"NISN":"0117467795","NAMA":"ANINDRA ZAHWA AFRILYANI","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"87.62"},{"NISN":"0105791599","NAMA":"AULIA FADILAH","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"84.6"},{"NISN":"0101764955","NAMA":"CANDRA DWI PRAHASTA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"84.47"},{"NISN":"0119656822","NAMA":"CHINTYA APRIYANTI FADILAH","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"83.8"},{"NISN":"0117280162","NAMA":"DIANA PUTRI PRATAMA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"86.66"},{"NISN":"0107226901","NAMA":"DIMAS BAYU SUPRIATNA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"87.62"},{"NISN":"0114100008","NAMA":"FELITA CAYA MULANI","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"89.23"},{"NISN":"0111029314","NAMA":"GAMMA REEVENANDA A","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"86.73"},{"NISN":"0119622230","NAMA":"HUSNA SYAJA'ATUL AISAH","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"87.02"},{"NISN":"0115065845","NAMA":"KEANU ELVIOZA PUTRA LESMANA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"86.99"},{"NISN":"0112027953","NAMA":"KHANSA QONITA AVISADARA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"88.01"},{"NISN":"0107406338","NAMA":"MARIA LAVIOLA SITUMORANG","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"88.31"},{"NISN":"0119292869","NAMA":"MOCH RADITYA ARYASATYA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"85.73"},{"NISN":"0103189340","NAMA":"M. ALHUDIALI RAZWANUL NIZAM ","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"87.73"},{"NISN":"0114256548","NAMA":"MUHAMAD DEVA THUFAIL","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"85.49"},{"NISN":"0119476852","NAMA":"MUHAMMAD BILLAL ARSHYAD","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"87.65"},{"NISN":"0118219312","NAMA":"MUTIA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"83.94"},{"NISN":"0107271823","NAMA":"NAHLA NUR FAUZIA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"85.59"},{"NISN":"0118951518","NAMA":"NAZWA NURUL UMY","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"87.08"},{"NISN":"0115356238","NAMA":"PUTRI BELA N KHOLIFAH","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"86.4"},{"NISN":"0117820922","NAMA":"RACHMANSYAH PUTERA KURNIA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"86.87"},{"NISN":"0091997537","NAMA":"RAMA AULIA AZHAR","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"82.93"},{"NISN":"0103443953","NAMA":"RAMA PUTRA WAHYUDIN","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"88.54"},{"NISN":"0113624550","NAMA":"RENA RESTIANA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"82.45"},{"NISN":"0109235442","NAMA":"REPAN HADI KUSUMA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"82.93"},{"NISN":"0117584628","NAMA":"RIFQI NUR ILHAM","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"82.38"},{"NISN":"0106145761","NAMA":"RIZKY MAULANA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"82.4"},{"NISN":"0109015549","NAMA":"SAFA NURAZIZA","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"81.73"},{"NISN":"0108973103","NAMA":"SALIM NURBENI","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"83.95"},{"NISN":"0111558253","NAMA":"SEPANIA LAMTIUR TAMBUNAN","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"90.56"},{"NISN":"0105623981","NAMA":"SHELYA TITA ELFIRANIE","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"89.31"},{"NISN":"0109058196","NAMA":"SYIFA NURTARI","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"86.6"},{"NISN":"0111989769","NAMA":"YOSHUA STEFANUS","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"83.21"},{"NISN":"0108476645","NAMA":"ZAHRA FAIQAH SYAH","KELAS":"9i","STATUS":"LULUS","NILAI RATA-RATA":"91.76"},{"NISN":"0109836155","NAMA":"ABDILLAH FARHAN","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"87.5"},{"NISN":"0106244551","NAMA":"AGNIA NURFADILAH","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"88.14"},{"NISN":"0102501374","NAMA":"AKILA HABIB AL BIRUNI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"88.6"},{"NISN":"0111831570","NAMA":"ANGEL GRORIA EVANGELISTA S.","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"88.56"},{"NISN":"3111219134","NAMA":"APRIYANSYAH BAGJA DIRANA","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"81.91"},{"NISN":"0117009578","NAMA":"AULIA MEGA CAHYANI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"85.69"},{"NISN":"0116696735","NAMA":"CITRA SYIFA NURHAPSARI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"87.58"},{"NISN":"3109571163","NAMA":"DAFFA IBNU SHIDQI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"86.59"},{"NISN":"0114846423","NAMA":"DIANDA PRAMESTI GHASANI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"88.83"},{"NISN":"0118556661","NAMA":"FADHLUR RUQI MUCHTAR","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"87.95"},{"NISN":"0106197904","NAMA":"FADILLA PUTRA BHAKTI PRATAMA","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"85.24"},{"NISN":"0108739577","NAMA":"GANTHIRA NUR LAELI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"86.2"},{"NISN":"0105588846","NAMA":"IBNU ALFAN KIROOM","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"88.06"},{"NISN":"0117996768","NAMA":"ILMIRA SUSANTI DEWI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"86.92"},{"NISN":"0115800512","NAMA":"IZMA NAILAH KUSUMAH","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"87.59"},{"NISN":"0103316480","NAMA":"KEISYA RAMDHAN AL YASSIN","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"89.44"},{"NISN":"3111397963","NAMA":"KESYHA PUTRI RAHAYU","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"87.67"},{"NISN":"0104316306","NAMA":"KYLA PUTRI KHOERUNISA","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"85.42"},{"NISN":"0113561005","NAMA":"MARIO PRATAMA","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"81.46"},{"NISN":"0115739025","NAMA":"MOCH REIZVAN ZAIN NURFADILAH","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"83.06"},{"NISN":"0101712266","NAMA":"MOCHAMAD RIZKI ANDRIYANSYAH","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"82.53"},{"NISN":"0111682773","NAMA":"MUHAMAD FAIZ PANGESTU","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"83.09"},{"NISN":"3111457351","NAMA":"MUHAMMAD FADHIL WAAHID","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"85.99"},{"NISN":"0107556396","NAMA":"NABHAN WILO KUSUMO","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"85.98"},{"NISN":"0112412013","NAMA":"NANDI MUHAMAD ROSIDIN","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"81.17"},{"NISN":"0114289971","NAMA":"QEENSHA CHINTA JULIANSY","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"85.83"},{"NISN":"0106414220","NAMA":"RADITYA MIZAR","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"84.34"},{"NISN":"0104309858","NAMA":"RAMADHAN MULIA WARDHANI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"88.38"},{"NISN":"0109057128","NAMA":"REFAN PUTRA KURNIA","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"86.42"},{"NISN":"0115927281","NAMA":"RENO SUSENO","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"87.26"},{"NISN":"0101484958","NAMA":"REVAN AYDINASTIN RAYYAN","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"89.33"},{"NISN":"0097366618","NAMA":"RIZAL PAJAR PRATAMA","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"86.12"},{"NISN":"0109992372","NAMA":"SAEPUL NUGRAHA","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"83.41"},{"NISN":"0117727240","NAMA":"SALSABILA DWI ANDINI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"89.98"},{"NISN":"0119180348","NAMA":"SHINTA YULIANTI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"87.15"},{"NISN":"0112420793","NAMA":"SITI NUR AISYAH","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"79.38"},{"NISN":"0101633805","NAMA":"YUSUP SANUSI","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"86.16"},{"NISN":"0113720647","NAMA":"ZAHRA SHABRI YUMNA ACHMAD","KELAS":"9J","STATUS":"LULUS","NILAI RATA-RATA":"89.12"},{"NISN":"0112403724","NAMA":"AGNIA PUTRI AZZAHRA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"85.72"},{"NISN":"0102311222","NAMA":"ALDI RAMADAN","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"87.1"},{"NISN":"0106816267","NAMA":"ANGEL PUTTY CHONITA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"89.24"},{"NISN":"0108256215","NAMA":"ANNISA FADILLAH ZAHRA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"86.92"},{"NISN":"3103643536","NAMA":"AQEL ALIFI RADITYA ISLAMI","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"84.87"},{"NISN":"0097471276","NAMA":"AULIA NADIA PUTRI","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"84.72"},{"NISN":"0108042160","NAMA":"DAFFA RAASYID PAMUNGKAS","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"91.28"},{"NISN":"0105158360","NAMA":"DANAR ARDIAN","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"83.18"},{"NISN":"0108435668","NAMA":"DILA NUROKTAVIA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"88.3"},{"NISN":"0119413771","NAMA":"FAJAR MAULANA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"81.61"},{"NISN":"0124414434","NAMA":"FARHAN HIDAYAT","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"84.96"},{"NISN":"0102162121","NAMA":"GEA AURELA PUTRI","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"84.89"},{"NISN":"0109525266","NAMA":"IHSAN RAMADHAN","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"83.44"},{"NISN":"0109092862","NAMA":"JAZIA AZIMA ALTHAF IRAWAN","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"90.66"},{"NISN":"0102846522","NAMA":"KANAYA SAYNI QOTRUNNADA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"87.01"},{"NISN":"0112755461","NAMA":"KEVIN IVANDER PRATAMA SIHOMBING","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"87.63"},{"NISN":"0117257115","NAMA":"KHAERUNNISA PUTRI GUMELAR","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"87.04"},{"NISN":"0109905610","NAMA":"LILIH SYIFA AGUSTIN","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"85.25"},{"NISN":"0102529205","NAMA":"MOCH RIO PERMANA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"82.93"},{"NISN":"0118193705","NAMA":"MUHAMAD FARID","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"83.94"},{"NISN":"0103419089","NAMA":"MUHAMAD FATIH FARHAT","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"83.87"},{"NISN":"0109397322","NAMA":"MUHAMMAD ADHIKA YUDHA P","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"83.97"},{"NISN":"0119662831","NAMA":"NADIRA DWI APRILIA OGANO","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"86.01"},{"NISN":"0115742255","NAMA":"NADIRA MAULINA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"87.46"},{"NISN":"0108106489","NAMA":"NATASHA DESVANTIANA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"84.15"},{"NISN":"3113265599","NAMA":"NEYSA KIRAN SALSABILA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"88.87"},{"NISN":"0101827165","NAMA":"QORI NURAINI PUTRI","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"88.47"},{"NISN":"0114042212","NAMA":"RADITYASA CARAKA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"87.66"},{"NISN":"0099719461","NAMA":"RAMADIYA RIZKI HANIBAL","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"85.45"},{"NISN":"0111349254","NAMA":"REHAN SAPUTRA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"83.28"},{"NISN":"0113399423","NAMA":"RESYIFA PUTRIYADI","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"86.62"},{"NISN":"0108290686","NAMA":"REY HERMAWAN","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"89.29"},{"NISN":"0106125090","NAMA":"SALWA MELDIANA PUTRI","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"90.39"},{"NISN":"0117575721","NAMA":"SHOFIA AFIFA","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"87.59"},{"NISN":"0104462335","NAMA":"YUZARSIF TAQI MUHAMMADY","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"90.16"},{"NISN":"0102386176","NAMA":"ZAINAB JAHSY AL MAHRY","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"84.7"},{"NISN":"0112114163","NAMA":"ZHIRA MUHAMMAD","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"83.37"},{"NISN":"3104685711","NAMA":"ZIVANO OKTORA REEP","KELAS":"9K","STATUS":"LULUS","NILAI RATA-RATA":"82.69"},{"NISN":"0105125330","NAMA":"AHMAD HUSEN","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"82.79"},{"NISN":"0101633483","NAMA":"ALFIN ALFARIZI PUTRA. M","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"77.63"},{"NISN":"0101043310","NAMA":"ANANDA DIA MOCHAMAD A'RASY","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"80.22"},{"NISN":"0107952405","NAMA":"ARI CAHYA MUBAROKAH","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"81.55"},{"NISN":"3103928796","NAMA":"ATHAYA NUR AQILAH TAUFIQ","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"88.44"},{"NISN":"0108371538","NAMA":"BOBBY BIJAKSONO","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"77.5"},{"NISN":"3105836747","NAMA":"CHELSEA TIARA MEILANI","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"77.67"},{"NISN":"0098931150","NAMA":"DIMAS SETYA ADI WIBOWO","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"78.58"},{"NISN":"0103902335","NAMA":"ELMIKO SEPTIANO RAKHMAT","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"77.95"},{"NISN":"0105736324","NAMA":"FAREL MUHAMAD IKBAL","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"77.19"},{"NISN":"0114367864","NAMA":"FATHIR HAFIZ ALFA RIZKY","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"78.14"},{"NISN":"0104618494","NAMA":"HAIKAL HARDIYANSAH","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"79.84"},{"NISN":"0108727010","NAMA":"INDRI SEPTIANI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"77.99"},{"NISN":"0101773596","NAMA":"IRSAN EFFENDI","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"78.02"},{"NISN":"0101523630","NAMA":"KAMELIA PUTRI NUR AZIZAH","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"78.49"},{"NISN":"0102118709","NAMA":"M PAJAR ADRIANSAH","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"80.75"},{"NISN":"0119078470","NAMA":"MARSYA SYAFHANA","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"79.41"},{"NISN":"0102130055","NAMA":"MUHAMAD FADILAH","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"79.4"},{"NISN":"0116363894","NAMA":"MUHAMAD FATIHUL ARIFIN","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"81.61"},{"NISN":"0104748303","NAMA":"MUHAMAD RIZKY SAPUTRA","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"78.37"},{"NISN":"0102646185","NAMA":"MUHAMAD TRI ANDIKA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"81.35"},{"NISN":"0106213499","NAMA":"MUKTI DARMAWAN","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"84.49"},{"NISN":"0111066868","NAMA":"NAFISA FEBRIANI","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"78.75"},{"NISN":"0114914845","NAMA":"NATASYA SEPTIRA","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"85.44"},{"NISN":"0119790356","NAMA":"NISA NAZWA RISMA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"81.49"},{"NISN":"0112303244","NAMA":"RIZKY ANDRIAN","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"79.95"},{"NISN":"0115098390","NAMA":"SAKTI RAIHAN RHAMDHAN","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"78.07"},{"NISN":"0109208425","NAMA":"SHELLA SANTINO","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"78.92"},{"NISN":"0102104251","NAMA":"SYAIFULLAH NUR HIDAYAH","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"78.82"},{"NISN":"0115135753","NAMA":"WIDI AFRILIA LINTANG","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"84.25"},{"NISN":"0095635825","NAMA":"WILDAN RAMADHAN","KELAS":"9A-T","STATUS":"LULUS","NILAI RATA-RATA":"79.72"},{"NISN":"0112451783","NAMA":"AATHIFAH RAINA ARYANTO","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"85.59"},{"NISN":"2098938727","NAMA":"AHMAD NASHRI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"84.27"},{"NISN":"0106232502","NAMA":"ALSA MAULANA YUSUP","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"80.62"},{"NISN":"0111536222","NAMA":"ALTHAFUNNISA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"87.15"},{"NISN":"0105563044","NAMA":"ANISSA SETIAWATI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"88.35"},{"NISN":"0113556580","NAMA":"APRILIA BERLIAN NURSA PUTRI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"84.28"},{"NISN":"0084726574","NAMA":"ASEP DJAKI DIANSYAH","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"85.32"},{"NISN":"0104386287","NAMA":"ASRI NIRMALA SARI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"82.09"},{"NISN":"0106247274","NAMA":"AULIA RAHMA ARINALHAQ","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"89.05"},{"NISN":"3106424797","NAMA":"CARISSA ANANDA PUTRI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"83.74"},{"NISN":"3112593366","NAMA":"CHANTIKA ALFARISYA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"79.47"},{"NISN":"0101799779","NAMA":"DEDE RIZKI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"84.3"},{"NISN":"0115215823","NAMA":"DINDA AULIA PUTRI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"81.3"},{"NISN":"3119453623","NAMA":"DZAKI YTTRIA HARYADI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"88.62"},{"NISN":"3105356490","NAMA":"FAHLEINA ALUBYA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"88.49"},{"NISN":"0113941350","NAMA":"FANY SRI MAULANI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"77.93"},{"NISN":"0106988685","NAMA":"FATHIR RIVANO AL-GHANI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"86.77"},{"NISN":"0112695707","NAMA":"FIRMAN MAULANA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"77.49"},{"NISN":"0113280161","NAMA":"GABRIL ALFARISI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"84.85"},{"NISN":"0106811510","NAMA":"HETI SUHARTINI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"80.64"},{"NISN":"0103559825","NAMA":"ILHAM AL AKBAR","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"79.74"},{"NISN":"0118098447","NAMA":"ILMA SITI PAUJIAH","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"82.29"},{"NISN":"0118895009","NAMA":"JAKIA TUNAPISAH","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"79.71"},{"NISN":"0107057187","NAMA":"KAKA RISWANDI RUSLI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"79.19"},{"NISN":"0104625836","NAMA":"KAKA SAPUTRA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"80.81"},{"NISN":"0104459306","NAMA":"KIKI KURNIA RAMADHAN","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"82.74"},{"NISN":"3100669283","NAMA":"KIRAGNI MUWANGSA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"85.31"},{"NISN":"0106442030","NAMA":"LINGGA SASTRA PERTIWI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"86.44"},{"NISN":"3114110070","NAMA":"MOCH FARIS SYAHIDULLAH","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"83.08"},{"NISN":"0101696179","NAMA":"MUHAMAD BILALYUDA AR-RIFA'I","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"85.64"},{"NISN":"0109170265","NAMA":"MUHAMAD YUSUP MAULANA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"78.04"},{"NISN":"0109295185","NAMA":"MUHAMMAD AFFAN MUFLIH","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"90.61"},{"NISN":"0108610032","NAMA":"MUHAMMAD AZZAM ADINATA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"85.78"},{"NISN":"0118108561","NAMA":"NINA SURYANI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"83.99"},{"NISN":"0104002229","NAMA":"RAHMA FAKHIRA YASMIN","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"76.15"},{"NISN":"0117317673","NAMA":"RAISA RAMA DANI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"80.54"},{"NISN":"0102014743","NAMA":"RAJENDRA ADNAN GUNAWAN","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"85.18"},{"NISN":"0114770284","NAMA":"RANI ANGGRAENI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"80.87"},{"NISN":"0112367101","NAMA":"RENI ANGGRAENI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"80.93"},{"NISN":"0117697939","NAMA":"RIZKY FATHURACHMAN","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"84.06"},{"NISN":"0103975779","NAMA":"SALSA NAJILA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"83.24"},{"NISN":"0117491374","NAMA":"SANTI NURAISAH","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"82.79"},{"NISN":"0115893011","NAMA":"SHINTA ANDRIYANI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"79.55"},{"NISN":"0119582476","NAMA":"SITI JAHRA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"81.41"},{"NISN":"0117453200","NAMA":"WILMA KHOIRUNNISA","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"85.35"},{"NISN":"0093943638","NAMA":"WIVI LESTARI","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"85.69"},{"NISN":"3081768200","NAMA":"ZANURA ZIKRILLAH","KELAS":"9B-T","STATUS":"LULUS","NILAI RATA-RATA":"86.78"}];
 
-document.getElementById('stat-total').textContent = siswa.length + '+';
-document.getElementById('stat-lulus').textContent = siswa.filter(s=>s.lulus).length + '+';
+// Build lookup map
+const lookup = {};
+DATA.forEach(s => { lookup[s.NISN.trim()] = s; });
 
-const grid = document.getElementById('student-grid');
-siswa.slice(0,12).forEach(s => {
-  const div = document.createElement('div');
-  div.className = 's-pill';
-  div.innerHTML = `<span class="sp-l">✓</span><div class="sp-name">${s.nama.split(' ')[0]} ${s.nama.split(' ')[1]||''}</div><div class="sp-nisn">${s.nisn}</div>`;
-  div.onclick = () => {
-    document.getElementById('nisn-input').value = s.nisn;
-    cariSiswa();
-    document.getElementById('result-area').scrollIntoView({behavior:'smooth'});
-  };
-  grid.appendChild(div);
-});
+const input = document.getElementById('nisn-input');
+const resultDiv = document.getElementById('result');
 
-document.getElementById('nisn-input').addEventListener('keydown', e => {
-  if(e.key === 'Enter') cariSiswa();
-});
+input.addEventListener('keydown', e => { if (e.key === 'Enter') cariSiswa(); });
 
 function cariSiswa() {
-  const val = document.getElementById('nisn-input').value.trim();
-  const area = document.getElementById('result-area');
-  if(!val) {
-    area.innerHTML = '<div class="msg-error">Masukkan NISN terlebih dahulu.</div>';
+  const nisn = input.value.trim().replace(/\s/g, '');
+  if (!nisn) {
+    resultDiv.innerHTML = '';
     return;
   }
-  const found = siswa.find(s => s.nisn === val);
-  if(found) {
-    area.innerHTML = `<div class="result-card">
-      <div class="rc-name">${found.nama}</div>
-      <div class="rc-nisn">NISN: ${found.nisn}</div>
-      <div class="rc-row">
-        ${found.lulus
-          ? '<span class="badge-lulus"><i class="ti ti-circle-check" aria-hidden="true"></i> Dinyatakan LULUS</span>'
-          : '<span class="badge-tidak">✗ Tidak Lulus</span>'}
-        <span class="rc-kelas">${found.kelas}</span>
-      </div>
-    </div>`;
+  const siswa = lookup[nisn];
+  resultDiv.innerHTML = '';
+  const card = document.createElement('div');
+  if (siswa) {
+    const isLulus = siswa.STATUS === 'LULUS';
+    const nilai = parseFloat(siswa['NILAI RATA-RATA']) || 0;
+    const pct = Math.min((nilai / 100) * 100, 100).toFixed(1);
+    card.innerHTML = `
+      <div class="result-card ${isLulus ? 'lulus' : 'tidak-lulus'}">
+        <div class="card-header">
+          <div class="status-icon">${isLulus ? '🎓' : '📋'}</div>
+          <div class="card-title">
+            <div class="status-label">${isLulus ? '✓ DINYATAKAN LULUS' : 'BELUM LULUS'}</div>
+            <div class="siswa-nama">${siswa.NAMA}</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-item-label">NISN</div>
+              <div class="info-item-value">${siswa.NISN}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-item-label">Kelas</div>
+              <div class="info-item-value">${siswa.KELAS}</div>
+            </div>
+            <div class="nilai-highlight">
+              <div>
+                <div class="label">Nilai Rata-Rata</div>
+                <div class="nilai-bar-wrap">
+                  <div class="nilai-bar-bg">
+                    <div class="nilai-bar-fill" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="nilai">${nilai.toFixed(2)}</div>
+            </div>
+          </div>
+          ${isLulus ? `
+          <div class="congratulation">
+            🌟 <strong>Selamat!</strong> Anda dinyatakan <strong>LULUS</strong> dari SMP Negeri 3 Rancaekek
+            Tahun Ajaran 2025/2026. Semoga sukses di jenjang berikutnya!
+          </div>` : ''}
+        </div>
+      </div>`;
   } else {
-    area.innerHTML = `<div class="msg-error">NISN <strong>${val}</strong> tidak ditemukan dalam database. Periksa kembali nomor yang dimasukkan.</div>`;
+    card.innerHTML = `
+      <div class="not-found">
+        <div class="not-found-icon">🔎</div>
+        <h3>Data Tidak Ditemukan</h3>
+        <p>NISN yang Anda masukkan tidak terdaftar dalam sistem.<br>Pastikan nomor yang dimasukkan sudah benar.</p>
+        <span class="nisn-queried">${nisn}</span>
+      </div>`;
   }
+  resultDiv.appendChild(card);
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 </script>
+</body>
+</html>

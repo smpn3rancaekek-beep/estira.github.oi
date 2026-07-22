@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Agenda Surat Masuk & Keluar - SMP Negeri 3 Rancaekek</title>
+    <!-- Font & Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#1d4ed8',
+                            600: '#1e40af',
+                            700: '#1d3557',
+                            800: '#0f172a',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .glass-header { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white; }
+            .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="glass-header border-b border-slate-200 sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-700 text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-md shadow-blue-200">
+                        <i class="fa-solid font-2xl fa-school"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg text-slate-900 leading-tight">SMP NEGERI 3 RANCAEKEK</h1>
+                        <p class="text-xs font-medium text-slate-500">Sistem Agenda Digital Surat Masuk & Surat Keluar</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleConfigModal()" class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition duration-200 flex items-center gap-2 border border-slate-200">
+                        <i class="fa-solid fa-database text-blue-600"></i>
+                        <span>Pengaturan Spreadsheet</span>
+                        <span id="sync-status-badge" class="w-2 h-2 rounded-full bg-amber-500" title="Status Koneksi"></span>
+                    </button>
+                    <button onclick="openFormModal()" class="px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition duration-200 shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Tambah Agenda</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header Cetak Khusus Print -->
+    <div class="hidden print-only p-6 text-center border-b-2 border-slate-800 mb-6">
+        <h2 class="text-2xl font-bold tracking-wide text-slate-900">SMP NEGERI 3 RANCAEKEK</h2>
+        <p class="text-sm text-slate-600">Jl. Permata Biru, Rancaekek, Kab. Bandung, Jawa Barat</p>
+        <p class="text-sm font-semibold mt-2 underline" id="print-title">AGENDA SURAT MASUK & KELUAR</p>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Stat Cards & Controls Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 no-print">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Surat</p>
+                    <h3 class="text-2xl font-bold text-slate-800 mt-1" id="stat-total">0</h3>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Surat Masuk</p>
+                    <h3 class="text-2xl font-bold text-emerald-600 mt-1" id="stat-masuk">0</h3>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-inbox"></i>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Surat Keluar</p>
+                    <h3 class="text-2xl font-bold text-amber-600 mt-1" id="stat-keluar">0</h3>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Bulan Ini</p>
+                    <h3 class="text-2xl font-bold text-indigo-600 mt-1" id="stat-bulan">0</h3>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-calendar-day"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter, Search, Tab Navigation -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 mb-6 no-print">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                
+                <!-- Tab Categories -->
+                <div class="flex bg-slate-100 p-1 rounded-xl w-full lg:w-auto">
+                    <button id="tab-all" onclick="setTab('semua')" class="tab-btn px-5 py-2 text-xs font-bold rounded-lg transition text-slate-800 bg-white shadow-sm">
+                        Semua Agenda
+                    </button>
+                    <button id="tab-masuk" onclick="setTab('masuk')" class="tab-btn px-5 py-2 text-xs font-semibold rounded-lg transition text-slate-500 hover:text-slate-800">
+                        <i class="fa-solid fa-arrow-down text-emerald-500 mr-1.5"></i>Surat Masuk
+                    </button>
+                    <button id="tab-keluar" onclick="setTab('keluar')" class="tab-btn px-5 py-2 text-xs font-semibold rounded-lg transition text-slate-500 hover:text-slate-800">
+                        <i class="fa-solid fa-arrow-up text-amber-500 mr-1.5"></i>Surat Keluar
+                    </button>
+                </div>
+
+                <!-- Search & Filters -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="relative flex-1 sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="search-input" oninput="renderTable()" placeholder="Cari perihal, nomor, pengirim..." class="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition">
+                    </div>
+
+                    <button onclick="fetchFromSpreadsheet()" class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition border border-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-rotate text-blue-600" id="sync-icon"></i>
+                        <span>Sinkronisasi</span>
+                    </button>
+
+                    <button onclick="window.print()" class="px-3.5 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition border border-slate-200 flex items-center gap-2">
+                        <i class="fa-solid fa-print text-slate-600"></i>
+                        <span>Cetak</span>
+                    </button>
+
+                    <button onclick="exportToCSV()" class="px-3.5 py-2 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl transition border border-emerald-200 flex items-center gap-2">
+                        <i class="fa-solid fa-file-excel text-emerald-600"></i>
+                        <span>Export CSV</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Data Table -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto custom-scrollbar">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/80 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                            <th class="py-3.5 px-4 text-center w-12">No</th>
+                            <th class="py-3.5 px-4">Jenis</th>
+                            <th class="py-3.5 px-4">No. Agenda / Kode</th>
+                            <th class="py-3.5 px-4">Nomor Surat</th>
+                            <th class="py-3.5 px-4">Tanggal Surat / Diterima</th>
+                            <th class="py-3.5 px-4">Pengirim / Tujuan</th>
+                            <th class="py-3.5 px-4">Perihal / Ringkasan</th>
+                            <th class="py-3.5 px-4 text-center">Lampiran</th>
+                            <th class="py-3.5 px-4 text-center no-print">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body" class="divide-y divide-slate-100 text-xs text-slate-700">
+                        <!-- Dynamic content filled via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden py-12 text-center">
+                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-regular fa-folder-open"></i>
+                </div>
+                <h4 class="font-semibold text-slate-700">Tidak ada data agenda</h4>
+                <p class="text-xs text-slate-400 mt-1">Belum ada catatan surat masuk atau keluar yang tersimpan.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal Form Tambah / Edit -->
+    <div id="form-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden transform transition-all">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-file-signature text-blue-600"></i>
+                    <h3 class="font-bold text-slate-800 text-sm" id="modal-title">Tambah Agenda Surat</h3>
+                </div>
+                <button onclick="closeFormModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+            </div>
+
+            <form id="agenda-form" onsubmit="saveAgenda(event)" class="p-6 space-y-4">
+                <input type="hidden" id="form-id">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Surat <span class="text-red-500">*</span></label>
+                        <select id="form-jenis" required class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none">
+                            <option value="masuk">Surat Masuk</option>
+                            <option value="keluar">Surat Keluar</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">No. Agenda / Klasifikasi <span class="text-red-500">*</span></label>
+                        <input type="text" id="form-no-agenda" required placeholder="Contoh: 001/SMP.03/2026" class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nomor Surat Resmi <span class="text-red-500">*</span></label>
+                        <input type="text" id="form-no-surat" required placeholder="Nomor dari instansi pengirim/keluar" class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Surat <span class="text-red-500">*</span></label>
+                        <input type="date" id="form-tgl-surat" required class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Terima / Kirim <span class="text-red-500">*</span></label>
+                        <input type="date" id="form-tgl-terima" required class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1" id="label-pengirim-tujuan">Pengirim / Instansi</label>
+                        <input type="text" id="form-pengirim" required placeholder="Nama instansi / dinas / perorangan" class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Perihal / Ringkasan Isi <span class="text-red-500">*</span></label>
+                    <textarea id="form-perihal" rows="2" required placeholder="Inti isi surat atau perihal dinas" class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Link Drive / File Surat</label>
+                        <input type="url" id="form-link-file" placeholder="https://drive.google.com/..." class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan / Disposisi</label>
+                        <input type="text" id="form-ket" placeholder="Catatan tambahan..." class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200 flex justify-end gap-3">
+                    <button type="button" onclick="closeFormModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">Batal</button>
+                    <button type="submit" class="px-5 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-xl transition shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Simpan Agenda</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Pengaturan Google Spreadsheet & Code.gs -->
+    <div id="config-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-8 max-h-[90vh] flex flex-col">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-blue-600"></i>
+                    <h3 class="font-bold text-slate-800 text-sm">Pengaturan Google Spreadsheet Backend</h3>
+                </div>
+                <button onclick="toggleConfigModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto custom-scrollbar space-y-5 text-xs">
+                
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">URL Web App Google Apps Script</label>
+                    <input type="url" id="web-app-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <p class="text-[11px] text-slate-400 mt-1">Masukkan URL deployment Web App Apps Script milik Anda untuk mengaktifkan database otomatis.</p>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-blue-900 space-y-2">
+                    <h4 class="font-bold text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info text-blue-600"></i>
+                        Cara Menghubungkan Google Spreadsheet:
+                    </h4>
+                    <ol class="list-decimal list-inside space-y-1 text-[11px] leading-relaxed text-blue-800">
+                        <li>Buat Google Spreadsheet baru di Google Drive Anda.</li>
+                        <li>Buka menu <b>Ekstensi &gt; Apps Script</b>.</li>
+                        <li>Salin dan tempel (copy-paste) kode skrip <b>Code.gs</b> di bawah ke editor Apps Script.</li>
+                        <li>Klik tombol <b>Terapkan (Deploy) &gt; Terapkan sebagai Web App</b>.</li>
+                        <li>Atur <i>Execute as</i> = <b>Me (Akses Anda)</b> dan <i>Who has access</i> = <b>Anyone (Siapa Saja)</b>.</li>
+                        <li>Salin URL Web App yang dihasilkan lalu tempel pada kolom di atas, kemudian klik <b>Simpan Pengaturan</b>.</li>
+                    </ol>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label class="font-semibold text-slate-700">Kode Google Apps Script (Code.gs)</label>
+                        <button onclick="copyAppsScriptCode()" class="text-blue-600 hover:underline text-[11px] font-medium flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i> Salin Skrip
+                        </button>
+                    </div>
+                    <textarea id="apps-script-code" readonly rows="8" class="w-full font-mono text-[11px] bg-slate-900 text-slate-200 p-3 rounded-xl custom-scrollbar leading-relaxed">
+function doGet() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = sheet.getDataRange().getValues();
+  var rows = [];
+  
+  if (data.length > 1) {
+    var headers = data[0];
+    for (var i = 1; i < data.length; i++) {
+      var row = {};
+      for (var j = 0; j < headers.length; j++) {
+        row[headers[j]] = data[i][j];
+      }
+      rows.push(row);
+    }
+  }
+  
+  return ContentService.createTextOutput(JSON.stringify(rows))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["id", "jenis", "noAgenda", "noSurat", "tglSurat", "tglTerima", "pengirim", "perihal", "linkFile", "ket"]);
+    }
+    
+    var item = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      item.id,
+      item.jenis,
+      item.noAgenda,
+      item.noSurat,
+      item.tglSurat,
+      item.tglTerima,
+      item.pengirim,
+      item.perihal,
+      item.linkFile || '',
+      item.ket || ''
+    ]);
+    
+    return ContentService.createTextOutput(JSON.stringify({status: 'success'}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({status: 'error', message: err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+                    </textarea>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
+                <button onclick="toggleConfigModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">Batal</button>
+                <button onclick="saveSpreadsheetConfig()" class="px-5 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-xl transition shadow-sm">
+                    Simpan & Uji Koneksi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Logika Aplikasi -->
+    <script>
+        // Data Sample Bawaan
+        const MOCK_DATA = [
+            {
+                id: '1700000001',
+                jenis: 'masuk',
+                noAgenda: '001/SMP.03/2026',
+                noSurat: '421/102-Disdik/2026',
+                tglSurat: '2026-07-15',
+                tglTerima: '2026-07-16',
+                pengirim: 'Dinas Pendidikan Kab. Bandung',
+                perihal: 'Undangan Rapat Koordinasi Pengelolaan Sarana Sekolah',
+                linkFile: 'https://drive.google.com',
+                ket: 'Disposisi ke Wakasek Sarpras'
+            },
+            {
+                id: '1700000002',
+                jenis: 'keluar',
+                noAgenda: '002/SMP.03/2026',
+                noSurat: '422/045/SMPN.3-Rck/2026',
+                tglSurat: '2026-07-18',
+                tglTerima: '2026-07-18',
+                pengirim: 'Orang Tua / Wali Siswa Kelas 7',
+                perihal: 'Pemberitahuan Kegiatan MPLS Tahun Ajaran Baru',
+                linkFile: '',
+                ket: 'Terdistribusi via Siswa'
+            }
+        ];
+
+        let agendaData = [];
+        let currentTab = 'semua';
+        let webAppUrl = '';
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedUrl = localStorage.getItem('smpn3_script_url');
+            if (savedUrl) {
+                webAppUrl = savedUrl;
+                document.getElementById('web-app-url').value = savedUrl;
+                document.getElementById('sync-status-badge').classList.replace('bg-amber-500', 'bg-emerald-500');
+            }
+
+            const localAgendas = localStorage.getItem('smpn3_agenda_data');
+            if (localAgendas) {
+                agendaData = JSON.parse(localAgendas);
+            } else {
+                agendaData = MOCK_DATA;
+                saveToLocalStorage();
+            }
+
+            renderTable();
+            updateStats();
+
+            if (webAppUrl) {
+                fetchFromSpreadsheet();
+            }
+        });
+
+        function saveToLocalStorage() {
+            localStorage.setItem('smpn3_agenda_data', JSON.stringify(agendaData));
+        }
+
+        function setTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'shadow-sm', 'text-slate-800', 'font-bold');
+                btn.classList.add('text-slate-500', 'font-semibold');
+            });
+
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'shadow-sm', 'text-slate-800', 'font-bold');
+                activeBtn.classList.remove('text-slate-500');
+            }
+
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('table-body');
+            const searchKeyword = document.getElementById('search-input').value.toLowerCase();
+            const emptyState = document.getElementById('empty-state');
+            
+            tbody.innerHTML = '';
+
+            let filtered = agendaData.filter(item => {
+                const matchTab = (currentTab === 'semua') || (item.jenis === currentTab);
+                const matchSearch = item.noAgenda.toLowerCase().includes(searchKeyword) ||
+                                    item.noSurat.toLowerCase().includes(searchKeyword) ||
+                                    item.pengirim.toLowerCase().includes(searchKeyword) ||
+                                    item.perihal.toLowerCase().includes(searchKeyword);
+                return matchTab && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            filtered.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition border-b border-slate-100';
+
+                const isMasuk = item.jenis === 'masuk';
+                const badgeClass = isMasuk 
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
+                    : 'bg-amber-50 text-amber-700 border-amber-200';
+                const badgeText = isMasuk ? 'Masuk' : 'Keluar';
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 text-center text-slate-400 font-medium">${index + 1}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2.5 py-1 text-[10px] font-bold rounded-full border ${badgeClass}">
+                            ${badgeText}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(item.noAgenda)}</td>
+                    <td class="py-3 px-4 font-mono text-slate-600">${escapeHtml(item.noSurat)}</td>
+                    <td class="py-3 px-4 text-slate-600">
+                        <div>${formatDate(item.tglSurat)}</div>
+                        <div class="text-[10px] text-slate-400">Tgl Trm: ${formatDate(item.tglTerima)}</div>
+                    </td>
+                    <td class="py-3 px-4 font-medium text-slate-800">${escapeHtml(item.pengirim)}</td>
+                    <td class="py-3 px-4 max-w-xs">
+                        <div class="font-medium text-slate-800 line-clamp-2">${escapeHtml(item.perihal)}</div>
+                        ${item.ket ? `<div class="text-[10px] text-slate-400 mt-0.5">Ket: ${escapeHtml(item.ket)}</div>` : ''}
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                        ${item.linkFile 
+                            ? `<a href="${escapeHtml(item.linkFile)}" target="_blank" class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 font-medium"><i class="fa-solid fa-link"></i> File</a>`
+                            : `<span class="text-slate-300">-</span>`
+                        }
+                    </td>
+                    <td class="py-3 px-4 text-center no-print">
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="editAgenda('${item.id}')" class="p-1.5 text-slate-500 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button onclick="deleteAgenda('${item.id}')" class="p-1.5 text-slate-500 hover:text-red-600 rounded-lg hover:bg-slate-100 transition">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total').innerText = agendaData.length;
+            document.getElementById('stat-masuk').innerText = agendaData.filter(i => i.jenis === 'masuk').length;
+            document.getElementById('stat-keluar').innerText = agendaData.filter(i => i.jenis === 'keluar').length;
+
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            const currentYear = now.getFullYear();
+
+            const bulanCount = agendaData.filter(i => {
+                const d = new Date(i.tglSurat);
+                return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
+            }).length;
+
+            document.getElementById('stat-bulan').innerText = bulanCount;
+        }
+
+        function openFormModal(editData = null) {
+            const modal = document.getElementById('form-modal');
+            const form = document.getElementById('agenda-form');
+            form.reset();
+
+            if (editData) {
+                document.getElementById('modal-title').innerText = 'Edit Agenda Surat';
+                document.getElementById('form-id').value = editData.id;
+                document.getElementById('form-jenis').value = editData.jenis;
+                document.getElementById('form-no-agenda').value = editData.noAgenda;
+                document.getElementById('form-no-surat').value = editData.noSurat;
+                document.getElementById('form-tgl-surat').value = editData.tglSurat;
+                document.getElementById('form-tgl-terima').value = editData.tglTerima;
+                document.getElementById('form-pengirim').value = editData.pengirim;
+                document.getElementById('form-perihal').value = editData.perihal;
+                document.getElementById('form-link-file').value = editData.linkFile || '';
+                document.getElementById('form-ket').value = editData.ket || '';
+            } else {
+                document.getElementById('modal-title').innerText = 'Tambah Agenda Surat';
+                document.getElementById('form-id').value = '';
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('form-tgl-surat').value = today;
+                document.getElementById('form-tgl-terima').value = today;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeFormModal() {
+            document.getElementById('form-modal').classList.add('hidden');
+        }
+
+        function saveAgenda(e) {
+            e.preventDefault();
+
+            const id = document.getElementById('form-id').value || Date.now().toString();
+            const newItem = {
+                id: id,
+                jenis: document.getElementById('form-jenis').value,
+                noAgenda: document.getElementById('form-no-agenda').value,
+                noSurat: document.getElementById('form-no-surat').value,
+                tglSurat: document.getElementById('form-tgl-surat').value,
+                tglTerima: document.getElementById('form-tgl-terima').value,
+                pengirim: document.getElementById('form-pengirim').value,
+                perihal: document.getElementById('form-perihal').value,
+                linkFile: document.getElementById('form-link-file').value,
+                ket: document.getElementById('form-ket').value
+            };
+
+            const existingIndex = agendaData.findIndex(i => i.id === id);
+            if (existingIndex >= 0) {
+                agendaData[existingIndex] = newItem;
+            } else {
+                agendaData.unshift(newItem);
+            }
+
+            saveToLocalStorage();
+            renderTable();
+            closeFormModal();
+
+            // Push to Spreadsheet if URL exists
+            if (webAppUrl) {
+                pushToSpreadsheet(newItem);
+            }
+        }
+
+        function editAgenda(id) {
+            const item = agendaData.find(i => i.id === id);
+            if (item) {
+                openFormModal(item);
+            }
+        }
+
+        function deleteAgenda(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus agenda ini?')) {
+                agendaData = agendaData.filter(i => i.id !== id);
+                saveToLocalStorage();
+                renderTable();
+            }
+        }
+
+        function toggleConfigModal() {
+            const modal = document.getElementById('config-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function saveSpreadsheetConfig() {
+            const url = document.getElementById('web-app-url').value.trim();
+            webAppUrl = url;
+            localStorage.setItem('smpn3_script_url', url);
+
+            if (url) {
+                document.getElementById('sync-status-badge').classList.replace('bg-amber-500', 'bg-emerald-500');
+                fetchFromSpreadsheet();
+            } else {
+                document.getElementById('sync-status-badge').classList.replace('bg-emerald-500', 'bg-amber-500');
+            }
+
+            toggleConfigModal();
+        }
+
+        function fetchFromSpreadsheet() {
+            if (!webAppUrl) {
+                alert('Silakan masukkan URL Google Apps Script Web App di menu Pengaturan.');
+                toggleConfigModal();
+                return;
+            }
+
+            const syncIcon = document.getElementById('sync-icon');
+            if (syncIcon) syncIcon.classList.add('fa-spin');
+
+            fetch(webAppUrl)
+                .then(res => res.json())
+                .then(data => {
+                    if (Array.isArray(data) && data.length > 0) {
+                        agendaData = data.map(row => ({
+                            id: row.id || Date.now().toString(),
+                            jenis: row.jenis || 'masuk',
+                            noAgenda: row.noAgenda || '-',
+                            noSurat: row.noSurat || '-',
+                            tglSurat: row.tglSurat ? new Date(row.tglSurat).toISOString().split('T')[0] : '',
+                            tglTerima: row.tglTerima ? new Date(row.tglTerima).toISOString().split('T')[0] : '',
+                            pengirim: row.pengirim || '-',
+                            perihal: row.perihal || '-',
+                            linkFile: row.linkFile || '',
+                            ket: row.ket || ''
+                        }));
+                        saveToLocalStorage();
+                        renderTable();
+                        alert('Data berhasil disinkronkan dari Google Spreadsheet!');
+                    }
+                })
+                .catch(err => {
+                    console.error('Error Sync:', err);
+                    alert('Gagal mengambil data dari Google Spreadsheet. Pastikan URL benar dan di-deploy sebagai "Anyone".');
+                })
+                .finally(() => {
+                    if (syncIcon) syncIcon.classList.remove('fa-spin');
+                });
+        }
+
+        function pushToSpreadsheet(item) {
+            fetch(webAppUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(item)
+            }).then(() => {
+                console.log('Data berhasil terikirim ke Spreadsheet.');
+            }).catch(err => {
+                console.error('Gagal mengirim data ke Spreadsheet:', err);
+            });
+        }
+
+        function exportToCSV() {
+            if (agendaData.length === 0) {
+                alert('Tidak ada data untuk diexport.');
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "ID,Jenis,No Agenda,No Surat,Tanggal Surat,Tanggal Terima,Pengirim/Tujuan,Perihal,Link File,Keterangan
+";
+
+            agendaData.forEach(item => {
+                let row = [
+                    `"${item.id}"`,
+                    `"${item.jenis}"`,
+                    `"${item.noAgenda}"`,
+                    `"${item.noSurat}"`,
+                    `"${item.tglSurat}"`,
+                    `"${item.tglTerima}"`,
+                    `"${item.pengirim.replace(/"/g, '""')}"`,
+                    `"${item.perihal.replace(/"/g, '""')}"`,
+                    `"${item.linkFile}"`,
+                    `"${item.ket.replace(/"/g, '""')}"`
+                ].join(",");
+                csvContent += row + "
+";
+            });
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Agenda_Surat_SMPN3_Rancaekek_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function copyAppsScriptCode() {
+            const codeText = document.getElementById('apps-script-code').value;
+            navigator.clipboard.writeText(codeText).then(() => {
+                alert('Kode Google Apps Script berhasil disalin!');
+            });
+        }
+
+        function formatDate(strDate) {
+            if (!strDate) return '-';
+            const d = new Date(strDate);
+            if (isNaN(d.getTime())) return strDate;
+            return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
